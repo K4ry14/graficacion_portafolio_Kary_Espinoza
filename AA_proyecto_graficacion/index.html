@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AA proyecto graficación · Taller de IoT, Robótica y Sistemas Embebidos</title>
     <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+        }
+      }
+    </script>
   </head>
   <body>
     <canvas id="canvas"></canvas>
@@ -34,8 +42,8 @@
     <section id="tarjeta-info" class="tarjeta oculta">
       <button id="cerrar-tarjeta" class="cerrar">×</button>
       <span id="info-etiqueta" class="etiqueta">Estación</span>
-      <h2 id="info-titulo">Título</h2>
-      <p id="info-desc">Descripción</p>
+      <h2 id="info-titulo">Taller de IoT, Robótica y Sistemas Embebidos</h2>
+      <p id="info-desc">Selecciona una estación en la barra inferior o haz clic directamente sobre los elementos del laboratorio 3D para ver sus detalles.</p>
       <ul id="info-lista"></ul>
     </section>
 
