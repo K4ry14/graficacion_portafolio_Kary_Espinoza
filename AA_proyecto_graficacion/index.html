@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AA proyecto graficación · Taller de IoT, Robótica y Sistemas Embebidos</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <header class="hud-top">
+      <div>
+        <h1>AA proyecto graficación</h1>
+        <p class="subtitle">Taller de IoT, Robótica y Sistemas Embebidos · Haz clic en las estaciones</p>
+      </div>
+      <div class="nav-buttons">
+        <button id="btn-libre" class="btn active">Exploración Libre</button>
+        <button id="btn-guiado" class="btn">Recorrido Guiado</button>
+      </div>
+    </header>
+
+    <nav class="estaciones-bar">
+      <button class="est-btn" data-est="0">Ficha Técnica</button>
+      <button class="est-btn" data-est="1">1. Hardware y PCB</button>
+      <button class="est-btn" data-est="2">2. Brazo Robótico</button>
+      <button class="est-btn" data-est="3">3. Micro:bit y cute Bot</button>
+    </nav>
+
+    <aside class="ayuda-controles">
+      <b>WASD / Flechas:</b> Moverse · <b>Arrastrar:</b> Girar cámara · <b>Rueda:</b> Zoom
+    </aside>
+
+    <section id="tarjeta-info" class="tarjeta oculta">
+      <button id="cerrar-tarjeta" class="cerrar">×</button>
+      <span id="info-etiqueta" class="etiqueta">Estación</span>
+      <h2 id="info-titulo">Título</h2>
+      <p id="info-desc">Descripción</p>
+      <ul id="info-lista"></ul>
+    </section>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
