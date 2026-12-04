@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const canvas = document.querySelector('#canvas');
 
@@ -16,7 +15,7 @@ const renderizador = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderizador.setSize(window.innerWidth, window.innerHeight);
 renderizador.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderizador.shadowMap.enabled = true;
-renderizador.shadowMap.type = THREE.PCFSoftShadowMap;
+renderizador.shadowMap.type = THREE.PCFShadowMap;
 renderizador.toneMapping = THREE.ACESFilmicToneMapping;
 
 // 2. Iluminación mixta: luz general, luz principal tipo sol con sombras y luces focales
@@ -283,9 +282,9 @@ function crearFichaTecnica() {
   };
 
   Promise.all([
-  cargarImg('./public/logos/logo_institucion.png'),
-  cargarImg('./public/logos/logo_carrera.png'),
-]).then(([imgInst, imgCar]) => {
+    cargarImg('./public/logos/logo_institucion.png'),
+    cargarImg('./public/logos/logo_carrera.png'),
+  ]).then(([imgInst, imgCar]) => {
     if (imgInst) dibujarLogoAjustado(imgInst, 346, 421, 488, 228);
     if (imgCar) dibujarLogoAjustado(imgCar, 1214, 421, 488, 228);
     if (imgInst || imgCar) tex.needsUpdate = true;
@@ -578,25 +577,6 @@ hombro.add(brazoPrincipal);
 robotBrazo.add(hombro);
 est2.add(robotBrazo);
 
-const loaderGLTF = new GLTFLoader();
-loaderGLTF.load(
-  './models/modelo_externo.glb',
-  (gltf) => {
-    const m = gltf.scene;
-    m.position.set(1.15, 1.0, 0);
-    m.scale.setScalar(0.75);
-    m.traverse((obj) => {
-      if (obj.isMesh) {
-        obj.castShadow = true;
-        obj.receiveShadow = true;
-      }
-    });
-    est2.add(m);
-  },
-  undefined,
-  () => {}
-);
-
 const hitEst2 = new THREE.Mesh(new THREE.BoxGeometry(3.8, 1.5, 1.7), new THREE.MeshBasicMaterial({ visible: false }));
 hitEst2.position.set(0, 1.7, 0);
 hitEst2.userData = {
@@ -663,7 +643,6 @@ function crearRobotMicrobit() {
   portapilas.castShadow = true;
   robot.add(portapilas);
 
-  // Figura detallada de la placa micro:bit encima del Cutebot (mirando hacia el frente/+X local)
   const placaMBEncima = crearFiguraMicrobit(0.76);
   placaMBEncima.rotation.y = Math.PI / 2;
   placaMBEncima.position.set(0.02, 0.21, 0);
@@ -875,14 +854,17 @@ window.addEventListener('resize', () => {
 });
 
 // 11. Bucle de animación matemática y navegación
-const clock = new THREE.Clock();
+const tInicio = performance.now();
+let tAnterior = tInicio;
 const adelante = new THREE.Vector3();
 const derecha = new THREE.Vector3();
 
 function animar() {
   requestAnimationFrame(animar);
-  const delta = clock.getDelta();
-  const tiempo = clock.getElapsedTime();
+  const ahora = performance.now();
+  const delta = Math.min((ahora - tAnterior) / 1000, 0.1);
+  const tiempo = (ahora - tInicio) / 1000;
+  tAnterior = ahora;
 
   // Animación matemática continua
   aspasVentilador.rotation.x = tiempo * 8.0;
