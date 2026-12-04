@@ -283,9 +283,9 @@ function crearFichaTecnica() {
   };
 
   Promise.all([
-    cargarImg('./logos/logo_institucion.png'),
-    cargarImg('./logos/logo_carrera.png'),
-  ]).then(([imgInst, imgCar]) => {
+  cargarImg('./public/logos/logo_institucion.png'),
+  cargarImg('./public/logos/logo_carrera.png'),
+]).then(([imgInst, imgCar]) => {
     if (imgInst) dibujarLogoAjustado(imgInst, 346, 421, 488, 228);
     if (imgCar) dibujarLogoAjustado(imgCar, 1214, 421, 488, 228);
     if (imgInst || imgCar) tex.needsUpdate = true;
